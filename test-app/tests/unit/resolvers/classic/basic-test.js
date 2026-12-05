@@ -298,6 +298,15 @@ module('ember-resolver/resolvers/classic', function (hooks) {
     assert.equal(routeMap, expected, 'default export was returned');
   });
 
+  test('can lookup a route-map that is a plain function', function (assert) {
+    function routeMap() {}
+    loader.define('appkit/routes', [], function () {
+      return { default: routeMap };
+    });
+
+    assert.strictEqual(resolver.resolve('route-map:appkit'), routeMap);
+  });
+
   // the assert.expectWarning helper no longer works
   test.skip('warns if looking up a camelCase helper that has a dasherized module present', function (assert) {
     assert.expect(1);
@@ -312,7 +321,7 @@ module('ember-resolver/resolvers/classic', function (hooks) {
     // assert.expectWarning('Attempted to lookup "helper:reverseList" which was not found. In previous versions of ember-resolver, a bug would have caused the module at "appkit/helpers/reverse-list" to be returned for this camel case helper name. This has been fixed. Use the dasherized name to resolve the module that would have been returned in previous versions.');
   });
 
-  test('errors if lookup of a route-map does not specify isRouteMap', function (assert) {
+  test('errors if a route-map is neither a function nor marked by buildRoutes', function (assert) {
     assert.expect(2);
 
     let expected = { isRouteMap: false };
@@ -324,7 +333,7 @@ module('ember-resolver/resolvers/classic', function (hooks) {
 
     assert.throws(() => {
       resolver.resolve('route-map:appkit');
-    }, /The route map for appkit should be wrapped by 'buildRoutes' before exporting/);
+    }, /The route map for appkit should be a function/);
   });
 
   test("will return the raw value if no 'default' is available", function (assert) {
