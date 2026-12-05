@@ -315,9 +315,11 @@ export default class Resolver {
     if (this._moduleRegistry.has(engineRoutesModule)) {
       let routeMap = this._extractDefaultExport(engineRoutesModule);
 
+      // Ember calls the route map with the router DSL, so any function works.
+      // `isRouteMap` is still accepted, so anything that passed before still does.
       assert(
-        `The route map for ${engineName} should be wrapped by 'buildRoutes' before exporting.`,
-        routeMap.isRouteMap
+        `The route map for ${engineName} should be a function.`,
+        typeof routeMap === 'function' || routeMap.isRouteMap
       );
 
       return routeMap;
