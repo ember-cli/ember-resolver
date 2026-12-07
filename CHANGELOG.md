@@ -1,5 +1,19 @@
 # Changelog
 
+## Release (2026-12-07)
+
+* ember-resolver 13.3.0 (minor)
+
+#### :rocket: Enhancement
+* `ember-resolver`
+  * [#994](https://github.com/ember-cli/ember-resolver/pull/994) Accept a plain function as an engine's route map ([@aklkv](https://github.com/aklkv))
+
+#### :house: Internal
+* [#995](https://github.com/ember-cli/ember-resolver/pull/995) Fix the Ember 7 try scenarios ([@aklkv](https://github.com/aklkv))
+
+#### Committers: 1
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+
 ## Release (2026-02-17)
 
 * ember-resolver 13.2.0 (minor)
