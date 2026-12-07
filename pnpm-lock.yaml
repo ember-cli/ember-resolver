@@ -99,8 +99,8 @@ importers:
         specifier: ^9.2.1
         version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.0))(qunit@2.25.0)
       ember-resolver:
-        specifier: 13.1.1
-        version: 13.1.1
+        specifier: workspace:*
+        version: link:../addon
       ember-source:
         specifier: ~4.12.0
         version: 4.12.4(@babel/core@7.29.0)(@glimmer/component@1.1.2(@babel/core@7.29.0))(webpack@5.105.1)
@@ -2549,10 +2549,6 @@ packages:
     peerDependencies:
       '@ember/test-helpers': '>=3.0.3'
       qunit: ^2.13.0 || ^3.0.0
-
-  ember-resolver@13.1.1:
-    resolution: {integrity: sha512-rA4RDuTm/F9AzYX2+g7EY3QWU48kyF9+Ck8IE8VQipnlwv2Q42kdRWiw7hfeQbRxx6XoSZCak6nzAG9ePd/+Ug==}
-    engines: {node: 14.* || 16.* || >= 18}
 
   ember-rfc176-data@0.3.18:
     resolution: {integrity: sha512-JtuLoYGSjay1W3MQAxt3eINWXNYYQliK90tLwtb8aeCuQK8zKGCRbBodVIrkcTqshULMnRuTOS6t1P7oQk3g6Q==}
@@ -9259,12 +9255,6 @@ snapshots:
       '@embroider/addon-shim': 1.11.0
       qunit: 2.25.0
       qunit-theme-ember: 1.0.0
-
-  ember-resolver@13.1.1:
-    dependencies:
-      ember-cli-babel: 7.26.11
-    transitivePeerDependencies:
-      - supports-color
 
   ember-rfc176-data@0.3.18: {}
 
